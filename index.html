@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Semantic HTML5. lang="en" helps screen readers pronounce text correctly. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO: unique title and description on every page -->
+    <title>Home | Discover Leicester</title>
+    <meta name="description" content="Discover Leicester's attractions, parks and history. Search, filter and save your favourite places.">
+    <meta name="author" content="Nathan Hughes">
+    <!-- Open Graph tags: control how the page looks when shared on social media -->
+    <meta property="og:title" content="Home | Discover Leicester">
+    <meta property="og:description" content="Discover Leicester's attractions, parks and history. Search, filter and save your favourite places.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="media/images/space-centre.jpg">
+    <meta property="og:locale" content="en_GB">
+
+    <!-- Fonts: preconnect makes loading faster; system fonts are the fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- style.css = mobile-first base, desktop.css = larger-screen additions -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/desktop.css">
+
+    <!-- Applies saved dark-mode choice before the page paints (no flash) -->
+    <script>
+        (function () {
+            try {
+                var t = JSON.parse(localStorage.getItem("theme"));
+                if (!t) { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body data-page="home">
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo / site title -->
+            <a class="brand" href="index.html" aria-label="Discover Leicester home">Discover<span>Leicester</span></a>
+            <div class="header-actions">
+                <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+            </div>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="attractions.html">Attractions</a></li>
+                    <li><a href="favourites.html">Favourites <span class="badge" data-fav-count aria-label="saved places">0</span></a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero / banner: one headline and one clear action -->
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">Discover Leicester</h1>
+            <p>History, parks and big nights out in one of England's oldest cities. Find a place, save it and plan your visit.</p>
+            <div class="cta-row">
+                <a class="btn btn-accent" href="attractions.html">Explore attractions</a>
+                <a class="btn btn-outline" href="favourites.html">My favourites</a>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="feat-title">
+            <h2 id="feat-title">Featured attractions</h2>
+            <!-- Cards are built by script.js from js/data.js -->
+            <div id="featuredGrid" class="grid"></div>
+            <p style="margin-top:1.25rem"><a class="btn" href="attractions.html">See all attractions</a></p>
+            <noscript><p>JavaScript is needed to show the attractions.</p></noscript>
+        </section>
+
+        <section class="section" aria-labelledby="vid-title">
+            <h2 id="vid-title">See Leicester in video</h2>
+            <div class="video-wrap">
+                <iframe src="https://www.youtube-nocookie.com/embed/DrUK2hnhl9w" title="The Leicester City Experience - official Visit Leicester video" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="caption">Video: "The Leicester City Experience" by Visit Leicester (Leicester City Council), embedded from YouTube. Needs an internet connection.
+               <a href="https://visitleicester.info/discover-leicester-and-leicestershire/blog/the-leicester-city-experience/" target="_blank" rel="noopener noreferrer">Watch on the Visit Leicester website</a>.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Discover Leicester - student project</p>
+        <p class="small"><a href="photo-credits.html">Photo and video credits</a> · Visits to this page from this browser: <span id="visitCount">1</span></p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button id="backToTop" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+
+    <!-- defer: scripts run after the HTML is read. data.js must come first. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

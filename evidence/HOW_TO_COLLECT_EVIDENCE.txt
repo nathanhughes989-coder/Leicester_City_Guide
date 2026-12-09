@@ -1,0 +1,15 @@
+LIGHTHOUSE ACCESSIBILITY EVIDENCE (needed for criterion 5 and section 12)
+
+I could not run Lighthouse for you, so do this yourself:
+
+1. BEFORE: open your ORIGINAL (old) website in Chrome with Live Server.
+   F12 > Lighthouse tab > tick Accessibility, SEO, Best practices, Performance > Analyze.
+   Screenshot the score and one failing item  ->  save as Problem1.png  (then Problem2.png)
+2. AFTER: run Lighthouse on this NEW website the same way.
+   Screenshot the better scores/fixed item  ->  save as Fix1.png  (then Fix2.png)
+3. Write down TWO accessibility improvements in the video, for example:
+   - Colour contrast fixed by changing the palette
+   - Form fields given labels and aria-describedby error messages
+   - Missing meta description / page titles added (SEO)
+4. Put all screenshots in this evidence folder.
+Only claim improvements Lighthouse really reported.

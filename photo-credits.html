@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Semantic HTML5. lang="en" helps screen readers pronounce text correctly. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO: unique title and description on every page -->
+    <title>Photo Credits | Discover Leicester</title>
+    <meta name="description" content="Sources and licences for photos and video used on Discover Leicester.">
+    <meta name="author" content="Nathan Hughes">
+    <!-- Open Graph tags: control how the page looks when shared on social media -->
+    <meta property="og:title" content="Photo Credits | Discover Leicester">
+    <meta property="og:description" content="Sources and licences for photos and video used on Discover Leicester.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="media/images/space-centre.jpg">
+    <meta property="og:locale" content="en_GB">
+
+    <!-- Fonts: preconnect makes loading faster; system fonts are the fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- style.css = mobile-first base, desktop.css = larger-screen additions -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/desktop.css">
+
+    <!-- Applies saved dark-mode choice before the page paints (no flash) -->
+    <script>
+        (function () {
+            try {
+                var t = JSON.parse(localStorage.getItem("theme"));
+                if (!t) { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body data-page="credits">
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo / site title -->
+            <a class="brand" href="index.html" aria-label="Discover Leicester home">Discover<span>Leicester</span></a>
+            <div class="header-actions">
+                <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+            </div>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="attractions.html">Attractions</a></li>
+                    <li><a href="favourites.html">Favourites <span class="badge" data-fav-count aria-label="saved places">0</span></a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <h1>Photo and video credits</h1>
+        <p>Every image and video used on this site, with its source and licence. Illustrations are not photographs.</p>
+        <div class="table-wrap">
+            <table>
+                <caption>Image and video sources</caption>
+                <thead><tr><th scope="col">File</th><th scope="col">Shows</th><th scope="col">Creator and source</th><th scope="col">Licence</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">leicester-cathedral.jpg</th><td>Leicester Cathedral and the Guildhall</td>
+                        <td>Duncan Harris. <a href="https://commons.wikimedia.org/wiki/File:Leicester_Cathedral_and_Guildhall.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons file page</a></td>
+                        <td><a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (credit required; cropped and resized for web)</td></tr>
+                    <tr><th scope="row">The Leicester City Experience (video)</th><td>Tour of Leicester city</td>
+                        <td>Visit Leicester / Leicester City Council, embedded from YouTube. <a href="https://visitleicester.info/discover-leicester-and-leicestershire/blog/the-leicester-city-experience/" target="_blank" rel="noopener noreferrer">Source page</a></td>
+                        <td>Embedded using the official YouTube player; not downloaded or edited</td></tr>
+                    <tr><th scope="row">space-centre.jpg</th><td>National Space Centre</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
+                    <tr><th scope="row">abbey-park.jpg</th><td>Abbey Park</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
+                    <tr><th scope="row">King_Richard_III_Visitor_Centre.jpg</th><td>Richard III tomb</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
+                    <tr><th scope="row">Curve_Theatre.jpg</th><td>Curve Theatre</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
+                    <tr><th scope="row">Victoria_Park.jpg</th><td>Park with lake and pavilion</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
+                    <tr><th scope="row">fallback-leicester.svg</th><td>Skyline illustration (not a photograph)</td><td>Created by the student for this project</td><td>Own work</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="caption">Replace every "to be added" row with the real source before you submit.</p>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Discover Leicester - student project</p>
+        <p class="small"><a href="photo-credits.html">Photo and video credits</a> · Visits to this page from this browser: <span id="visitCount">1</span></p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button id="backToTop" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+
+    <!-- defer: scripts run after the HTML is read. data.js must come first. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

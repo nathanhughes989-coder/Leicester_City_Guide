@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Semantic HTML5. lang="en" helps screen readers pronounce text correctly. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO: unique title and description on every page -->
+    <title>About Leicester | Discover Leicester</title>
+    <meta name="description" content="Facts, heritage and visitor information about Leicester, England.">
+    <meta name="author" content="Nathan Hughes">
+    <!-- Open Graph tags: control how the page looks when shared on social media -->
+    <meta property="og:title" content="About Leicester | Discover Leicester">
+    <meta property="og:description" content="Facts, heritage and visitor information about Leicester, England.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="media/images/space-centre.jpg">
+    <meta property="og:locale" content="en_GB">
+
+    <!-- Fonts: preconnect makes loading faster; system fonts are the fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- style.css = mobile-first base, desktop.css = larger-screen additions -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/desktop.css">
+
+    <!-- Applies saved dark-mode choice before the page paints (no flash) -->
+    <script>
+        (function () {
+            try {
+                var t = JSON.parse(localStorage.getItem("theme"));
+                if (!t) { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body data-page="about">
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo / site title -->
+            <a class="brand" href="index.html" aria-label="Discover Leicester home">Discover<span>Leicester</span></a>
+            <div class="header-actions">
+                <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+            </div>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="attractions.html">Attractions</a></li>
+                    <li><a href="favourites.html">Favourites <span class="badge" data-fav-count aria-label="saved places">0</span></a></li>
+                    <li><a href="about.html" aria-current="page">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <h1>About Leicester</h1>
+        <section class="section" aria-labelledby="intro">
+            <h2 id="intro">A city with deep roots</h2>
+            <p>Leicester is one of the oldest cities in England, with a history going back to Roman times.</p>
+            <p>It is known for its cultural diversity, historic landmarks, green spaces and universities.</p>
+            <p>It became world famous when the remains of King Richard III were found in the city and later reburied in Leicester Cathedral.</p>
+        </section>
+
+        <section class="section" aria-labelledby="heritage">
+            <h2 id="heritage">Heritage at a glance</h2>
+            <dl>
+                <dt>Roman Leicester</dt><dd>A Roman town stood here, which is why the city is considered so old.</dd>
+                <dt>King Richard III</dt><dd>His remains were discovered in Leicester and reburied at the cathedral.</dd>
+                <dt>Space City</dt><dd>The National Space Centre makes Leicester a centre for space learning.</dd>
+                <dt>Diverse community</dt><dd>Leicester is one of the UK's most culturally diverse cities.</dd>
+            </dl>
+        </section>
+
+        <section class="section" aria-labelledby="facts">
+            <h2 id="facts">Quick facts</h2>
+            <ul class="grid facts">
+                <li class="fact reveal"><span aria-hidden="true">📍</span>Located in Leicestershire, England</li>
+                <li class="fact reveal"><span aria-hidden="true">👑</span>Known for King Richard III</li>
+                <li class="fact reveal"><span aria-hidden="true">🚀</span>Home of the National Space Centre</li>
+                <li class="fact reveal"><span aria-hidden="true">🌍</span>One of the UK's most diverse cities</li>
+                <li class="fact reveal"><span aria-hidden="true">🏛️</span>Roman origins</li>
+            </ul>
+        </section>
+
+        <section class="section" aria-labelledby="plan">
+            <h2 id="plan">Planning your visit</h2>
+            <p>Opening times and prices change, so always check each official website before you travel.</p>
+            <div class="table-wrap">
+                <table>
+                    <caption>Visitor planning guide</caption>
+                    <thead><tr><th scope="col">Place</th><th scope="col">Type</th><th scope="col">Best for</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">National Space Centre</th><td>Museum</td><td>Families</td></tr>
+                        <tr><th scope="row">Leicester Cathedral</th><td>Historic</td><td>History fans</td></tr>
+                        <tr><th scope="row">Abbey Park</th><td>Park</td><td>Picnics and walks</td></tr>
+                        <tr><th scope="row">Curve Theatre</th><td>Culture</td><td>Evenings out</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top:1rem"><a class="btn" href="attractions.html">See what to visit</a></p>
+        </section>
+
+        <section class="section" aria-labelledby="vid">
+            <h2 id="vid">Watch: Leicester city experience</h2>
+            <div class="video-wrap">
+                <iframe src="https://www.youtube-nocookie.com/embed/DrUK2hnhl9w" title="The Leicester City Experience - official Visit Leicester video" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="caption">Video: "The Leicester City Experience" by Visit Leicester (Leicester City Council), embedded from YouTube. Needs an internet connection.
+               <a href="https://visitleicester.info/discover-leicester-and-leicestershire/blog/the-leicester-city-experience/" target="_blank" rel="noopener noreferrer">Watch on the Visit Leicester website</a>.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Discover Leicester - student project</p>
+        <p class="small"><a href="photo-credits.html">Photo and video credits</a> · Visits to this page from this browser: <span id="visitCount">1</span></p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button id="backToTop" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+
+    <!-- defer: scripts run after the HTML is read. data.js must come first. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

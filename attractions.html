@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Semantic HTML5. lang="en" helps screen readers pronounce text correctly. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO: unique title and description on every page -->
+    <title>Attractions | Discover Leicester</title>
+    <meta name="description" content="Search and filter Leicester attractions by name or category.">
+    <meta name="author" content="Nathan Hughes">
+    <!-- Open Graph tags: control how the page looks when shared on social media -->
+    <meta property="og:title" content="Attractions | Discover Leicester">
+    <meta property="og:description" content="Search and filter Leicester attractions by name or category.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="media/images/space-centre.jpg">
+    <meta property="og:locale" content="en_GB">
+
+    <!-- Fonts: preconnect makes loading faster; system fonts are the fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- style.css = mobile-first base, desktop.css = larger-screen additions -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/desktop.css">
+
+    <!-- Applies saved dark-mode choice before the page paints (no flash) -->
+    <script>
+        (function () {
+            try {
+                var t = JSON.parse(localStorage.getItem("theme"));
+                if (!t) { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+                document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body data-page="attractions">
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo / site title -->
+            <a class="brand" href="index.html" aria-label="Discover Leicester home">Discover<span>Leicester</span></a>
+            <div class="header-actions">
+                <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+            </div>
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="attractions.html" aria-current="page">Attractions</a></li>
+                    <li><a href="favourites.html">Favourites <span class="badge" data-fav-count aria-label="saved places">0</span></a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <h1>Leicester attractions</h1>
+        <p>Search by name or area, or choose a category.</p>
+        <div class="tools" role="search">
+            <div>
+                <label for="searchInput" class="sr-only">Search attractions</label>
+                <input type="text" id="searchInput" placeholder="Search, e.g. park or Richard" autocomplete="off">
+            </div>
+        </div>
+        <!-- Filter buttons: aria-pressed tells screen readers which is active -->
+        <div class="chips" role="group" aria-label="Filter by category">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="museum" aria-pressed="false">Museum</button>
+            <button class="chip" type="button" data-filter="historic" aria-pressed="false">Historic</button>
+            <button class="chip" type="button" data-filter="park" aria-pressed="false">Park</button>
+            <button class="chip" type="button" data-filter="culture" aria-pressed="false">Culture</button>
+        </div>
+        <p id="resultCount" class="result-count" role="status" aria-live="polite"></p>
+        <div id="attractionList" class="grid"></div>
+        <div id="emptyState" class="empty" hidden>
+            <p>No matching places. Try a different word or category.</p>
+            <button id="resetFilters" class="btn" type="button">Clear search and filters</button>
+        </div>
+        <noscript><p>JavaScript is needed to show the attractions.</p></noscript>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Discover Leicester - student project</p>
+        <p class="small"><a href="photo-credits.html">Photo and video credits</a> · Visits to this page from this browser: <span id="visitCount">1</span></p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button id="backToTop" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+
+    <!-- defer: scripts run after the HTML is read. data.js must come first. -->
+    <script src="js/data.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>
