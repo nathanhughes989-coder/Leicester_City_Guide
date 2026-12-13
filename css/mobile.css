@@ -1,16 +1,13 @@
 /* ==========================================================
-   LEICESTER CITY GUIDE - mobile.css (MOBILE-FIRST BASE)
-   This file starts with the narrow-screen layout. desktop.css adds
-   wider layouts at 640px, 900px and 1440px, following the Manchester reference.
-   Selector types used: element (body), class (.card), ID (#resultCount),
-   pseudo-class (:hover, :focus-visible), attribute ([aria-pressed]).
+   mobile.css - MOBILE-FIRST BASE
+   Shared tokens and components start with the narrow-screen layout.
+   desktop.css adds grid columns at 640px and 900px, full navigation at
+   1200px, and larger type at 1440px.
    ========================================================== */
 
 /* ---------- 1. DESIGN TOKENS (CSS variables) ----------
-   One place to change colours, spacing and type. Using variables
-   gives consistent branding (UCD: consistency) and makes dark
-   mode a simple variable swap. Palette is drawn from Leicester's
-   parks (green), red-brick heritage (brown) and autumn leaves (amber). */
+   Centralized values keep component styling consistent. Dark mode
+   changes the same tokens instead of duplicating every component rule. */
 @font-face {
     font-family: "OpenDyslexic";
     src: url("../media/fonts/OpenDyslexic-Regular.woff2") format("woff2");
@@ -45,12 +42,12 @@
 
 :root {
     color-scheme: light;
-    --primary: #2d5a4f;          /* park green: headers, buttons (7.6:1 on white) */
+    --primary: #2d5a4f;          /* Leicester green for headings and controls */
     --primary-dark: #1f4037;     /* hover state */
     --secondary: #8b6f47;        /* heritage stone/brick: decorative use */
-    --secondary-text: #6b5232;   /* darker brown so TEXT passes 4.5:1 contrast */
+    --secondary-text: #6b5232;   /* supporting text on light surfaces */
     --accent: #d98c3f;           /* autumn amber: highlights */
-    --on-accent: #2c2c2c;        /* dark text on amber = 5.5:1 */
+    --on-accent: #2c2c2c;        /* dark text on amber controls */
     --interactive: #2d5a4f;
     --interactive-contrast: #ffffff;
     --interactive-soft: #eef2ee;
@@ -116,7 +113,7 @@ body {
     color: var(--text);
     background: var(--background);
 }
-:root[data-readable-font="true"] body { letter-spacing: 0.03em; word-spacing: 0.08em; line-height: 1.8; }
+:root[data-readable-font="true"] body { line-height: 1.7; }
 
 img { max-width: 100%; display: block; }    /* responsive images, no horizontal scroll */
 ul { list-style: none; }
@@ -203,7 +200,7 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible {
     transition: background 0.2s;
 }
 .site-nav a:hover { background: rgba(255, 255, 255, 0.18); }
-/* Active page indicator: tells users where they are (UCD: visibility of status). */
+/* The inset accent marks the current page in addition to its background. */
 .site-nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.22); box-shadow: inset 4px 0 0 var(--accent); }
 
 /* Favourites count badge: instant feedback on saved items. */
@@ -228,21 +225,21 @@ main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
 .home-hero {
     position: relative; isolation: isolate; display: flex; flex-direction: column;
-    justify-content: space-between; min-height: 34rem; overflow: hidden;
-    padding: 1.5rem; background: var(--primary-dark);
+    gap: 1rem; overflow: hidden; padding: 1.25rem; background: var(--primary-dark);
 }
-.hero-slide { position: absolute; inset: 0; z-index: 0; color: #fff; text-decoration: none; }
-.hero-slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, opacity 0.25s ease; }
-.hero-slide:hover img { transform: scale(1.025); }
-.hero-slide-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 25, 22, 0.68), rgba(14, 25, 22, 0.12) 42%, rgba(14, 25, 22, 0.82)); }
-.hero-slide-caption { position: absolute; right: 1.5rem; bottom: 6rem; left: 1.5rem; display: grid; gap: 0.4rem; max-width: 650px; }
+.hero-slide { position: relative; z-index: 0; order: 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 19rem; overflow: hidden; border-radius: 12px; color: #fff; text-decoration: none; }
+.hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-slide-shade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(14, 25, 22, 0.25), rgba(14, 25, 22, 0.4) 42%, rgba(14, 25, 22, 0.92)); }
+.hero-slide-caption { position: relative; z-index: 1; display: grid; gap: 0.4rem; max-width: 650px; padding: 1rem; }
 .hero-slide-label { color: #ffe0ad; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+:root[data-readable-font="true"] .hero-slide-label,
+:root[data-readable-font="true"] .fact-label { letter-spacing: normal; }
 .hero-slide-title { font-family: var(--font-head); font-size: clamp(1.5rem, 5vw, 2.5rem); font-weight: 700; line-height: 1.2; }
 .hero-slide-intro { max-width: 55ch; font-size: 1rem; line-height: 1.55; }
 .hero-slide-link { color: #ffe0ad; font-weight: 700; }
-.hero-copy { position: relative; z-index: 2; max-width: 660px; }
+.hero-copy { position: relative; z-index: 2; order: 1; max-width: 660px; }
 .home-hero .hero-copy p { margin-bottom: 0; }
-.hero-controls { position: relative; z-index: 3; display: flex; align-items: center; gap: 0.45rem; align-self: flex-end; }
+.hero-controls { position: relative; z-index: 3; order: 3; display: flex; align-items: center; justify-content: center; gap: 0.45rem; align-self: center; max-width: 100%; }
 .hero-control-btn {
     min-width: 44px; min-height: 44px; border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 10px; background: rgba(14, 25, 22, 0.75); color: #fff;
@@ -253,6 +250,10 @@ main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 .hero-indicators { display: flex; align-items: center; gap: 0.45rem; }
 .hero-dot { min-width: 14px; min-height: 14px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
 .hero-dot[aria-pressed="true"] { border-color: #ffe0ad; background: #ffe0ad; }
+@media (max-width: 359px) {
+    .hero-controls { width: 100%; flex-wrap: wrap; gap: 0.5rem; }
+    .hero-indicators { order: -1; flex-basis: 100%; justify-content: center; }
+}
 
 /* Mobile default: one card per row. desktop.css adds columns as the viewport grows. */
 .grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
@@ -302,12 +303,10 @@ main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 }
 .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lift); }
 
-/* Image zoom on hover: invites exploration and adds polish.
-   overflow:hidden on the wrapper keeps the zoom inside rounded corners. */
+/* Keep source photos crisp; the card itself lifts on hover. */
 .card-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-alt); border: 3px solid transparent; transition: border-color 0.2s; }
-.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; }
 .card:hover .card-media, .card:focus-within .card-media { border-color: var(--interactive); }
-.card:hover .card-media img { transform: scale(1.08); }
 
 /* Category tag: lets users scan type at a glance. */
 .tag {
@@ -365,8 +364,7 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
 .fact:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); }
 .fact:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
 .fact-card { display: flex; height: 100%; flex-direction: column; color: var(--text); text-decoration: none; }
-.fact-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.35s ease; }
-.fact-card:hover .fact-image, .fact-card:focus-visible .fact-image { transform: scale(1.035); }
+.fact-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .fact-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 1rem; }
 .fact-label { color: var(--secondary-text); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .fact-title { color: var(--primary); font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; line-height: 1.3; }

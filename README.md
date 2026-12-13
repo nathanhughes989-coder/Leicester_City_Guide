@@ -1,74 +1,56 @@
-# Discover Leicester - City Guide Website
+# Discover Leicester
 
-Student project for **CPU4104 Web Development** (Level 4). A front-end only city guide for Leicester built with HTML, CSS and JavaScript (DOM manipulation only). No frameworks, libraries or backend.
+A responsive guide to places to visit in Leicester. Browse local attractions, read practical details, and save favourites for later.
 
-## How to run
-1. Open the folder in VS Code.
-2. Install the **Live Server** extension, right-click `index.html` and choose **Open with Live Server**.
-3. The photos and video are stored locally. System fonts avoid external font requests.
+## Getting started
 
-## Folder structure
-```
-index.html  attractions.html  favourites.html  about.html  contact.html  photo-credits.html
-css/    mobile.css (mobile-first base)   desktop.css (min-width media queries)
-js/     data.js (attraction data)       script.js (all behaviour)
-media/  images/ (WebP photos, original SVG wrappers + fallback illustration)
-        leicester-city-aerial.mp4 (Pexels aerial city footage)
-Lighthouse-Evidence/  before-and-after Lighthouse screenshots
-evidence/  HOW_TO_COLLECT_EVIDENCE.txt
-README.md
-```
+Open `Leicester_City_Guide_Git` as the VS Code workspace, then open its `index.html` with a local server such as the Live Server extension. The surrounding folder is only a container. The site uses local HTML, CSS, JavaScript and media files; it has no build step or external runtime libraries.
 
-## Features (mapped to the brief)
-- **Home:** logo/title, navigation, hero banner, 3 featured attractions, footer, local city video.
-- **Attractions:** 6 cards, each with image, name, description, category, location, **View details** and **Add to favourites** buttons.
-- **Details:** the View details button shows/hides extra info (tip, highlights, official website) with DOM events.
-- **Search** as you type + **category filter** buttons, combined, with a result count and empty state.
-- **Favourites:** add, remove, clear all, live total count, saved with `localStorage` (key `leicesterSaved`).
-- **About** page (definition list, table, quick facts), **Contact** page with validation, **Photo credits** page.
-- Extras: dark mode, back-to-top, toast messages, scroll animations, simple local analytics.
+## What you can do
 
-## Explaining how the site works
-- **HTML provides the structure:** each page has the shared header/footer and the controls or empty containers that JavaScript uses.
-- **`js/data.js` provides attraction records:** each object has an ID, category, copy, image/alt text and official link.
-- **`js/script.js` provides behaviour:** it turns those records into cards, filters them, toggles details, validates the contact form and saves favourite IDs.
-- **CSS provides presentation:** `mobile.css` is the small-screen starting layout; `desktop.css` follows the Manchester reference with two-column cards from 640px and desktop navigation/three-column cards from 900px. CSS variables keep colours consistent and let dark mode swap the palette.
-- **Browser storage provides persistence:** `localStorage` keeps favourite IDs and the theme between visits. The contact form is only a front-end demonstration and does not transmit messages.
+- Browse an automatically rotating homepage photo carousel. Use its controls to pause, select, or move between attractions; select a photo to open that attraction's details.
+- Search and filter attractions by name, area, or category.
+- Expand attraction cards for visitor tips, highlights, and official links.
+- Save and remove favourites. Your choices are stored in this browser.
+- View attraction photo cards and Leicester background information.
+- Switch between light and dark themes, or enable the optional OpenDyslexic font.
+- Try the contact form's browser-side validation demo.
 
-For a presentation, trace one example from start to finish: a record in `data.js` is rendered by `buildCard()` in `script.js`, placed in a page container such as `#attractionList`, and styled by the `.card` rules in `css/mobile.css`. Then show how the favourite button stores that record's ID and how the favourites page uses the ID to find the same record again.
+## Project files
 
-## Browser storage
-`localStorage` keeps the favourites list (IDs only), the dark-mode choice and a small page-view counter. Data stays in your browser and is never sent anywhere. `script.js` checks the stored data is valid (an array, known IDs, no duplicates) so corrupt storage cannot break the page.
+- `index.html`, `attractions.html`, `favourites.html`, `about.html`, `contact.html`, and `photo-credits.html` are the site pages.
+- `css/mobile.css` contains the mobile-first layout, components, themes and font rules; `css/desktop.css` adds wider-screen layouts.
+- `js/data.js` contains attraction information; `js/script.js` handles page interactions.
+- `media/images/` contains the WebP images used by the site, the favicon and fallback illustration. Original image files are retained as source material.
+- `media/fonts/` contains the optional OpenDyslexic font files and SIL Open Font License.
+- `media/leicester-city-aerial.mp4` is the locally stored aerial city clip.
+- `WIREFRAME_FOR_INDEX.drawio.svg` is the homepage wireframe; it is a design reference, not a file the site loads.
+- `evidence/` and `Lighthouse-Evidence/` contain the evidence checklist and baseline screenshots.
 
-## Images
-The six attraction photos are served as local WebP files for smaller downloads. The optimized SVG wrappers with embedded raster photos are retained. Photographer, source page and licence details are in `photo-credits.html`.
+## Technical overview
 
-## Contact form limitation
-The form validates in the browser only. It does not send or store messages.
+- Attraction details live in one array in `js/data.js`. Cards, search results, favourites and the homepage slideshow reuse those records rather than maintaining separate copies.
+- `js/script.js` builds cards with DOM methods and `textContent`, and starts a page feature only when that page has its required elements.
+- Favourites store attraction IDs in `localStorage`; theme and font preferences are also saved in this browser. There is no user account or server-side database.
+- The CSS is mobile-first. Shared colours and spacing use custom properties, with breakpoints adding columns and desktop navigation as space allows.
+- The slideshow pauses for reduced-motion preferences, pointer hover, hidden tabs or the pause button. Lower-page cards lazy-load their images; missing photos fall back to a local illustration.
 
 ## Accessibility
-Semantic HTML5, skip link, visible focus, labels linked to inputs, `aria-live` messages, `aria-pressed`/`aria-expanded` states, alt text, colour-contrast-checked palette, 44px touch targets, reduced-motion support, dark mode, and an optional reading style with Verdana and increased text spacing. Reading preferences are saved in the browser; fonts and spacing preferences vary between people.
 
-## Testing checklist (Chrome and Edge)
-- [ ] Every page opens, no console errors (F12 > Console)
-- [ ] Search: type `park`, `richard`, nonsense (empty state appears)
-- [ ] Category buttons + search together; Clear button resets
-- [ ] View details opens/closes; official link opens a new tab
-- [ ] Add/remove favourites; count updates; refresh keeps them
-- [ ] Corrupt storage: in Console run `localStorage.leicesterSaved="oops"` and refresh - page still works
-- [ ] Contact form: empty, bad email, short message, then valid
-- [ ] Keyboard only (Tab, Enter, Esc); skip link works
-- [ ] Resize to 320px, 390px, 639px, 640px, 768px, 899px, 900px, 1024px and 1440px - no sideways scrolling; cards and navigation change at the expected breakpoints
-- [ ] Dark mode on/off and after refresh
-- [ ] Lighthouse run (see evidence/HOW_TO_COLLECT_EVIDENCE.txt)
+The site includes keyboard-visible focus styles, descriptive image text, labelled controls, reduced-motion support, and responsive layouts. The homepage slideshow can be paused or controlled manually. The OpenDyslexic font and colour theme are optional preferences saved in the browser; the font is a reading option and may not suit everyone.
 
-## Known limitations
-No backend, so the form cannot send. Opening times are not shown (users are told to check official sites). The Pexels video listing does not identify the city shown, so the footage is described as aerial city video rather than verified Leicester footage.
+## Photos and video
 
-All HTML pages, CSS, JavaScript and media are at the project root so `index.html` works as the static-site entry point.
+Photo creators, source pages, and licences are listed in [Photo and video credits](photo-credits.html). The pages use WebP image derivatives; original image files are retained for source quality and provenance. The aerial clip is credited to David Pickup via Pexels. Its listing does not identify the city, and the video file has no audio track.
 
-## Academic integrity
-Be ready to explain every file and function in your own words (viva). Add your own improvements and comments, and declare any AI help as your university requires.
+## Presentation walkthrough
 
-## Credits
-See `photo-credits.html`. Video: aerial city footage by David Pickup, downloaded from Pexels under the Pexels licence.
+1. Use the homepage slideshow controls, then open an attraction from its photo and show the matching detail panel.
+2. Search attractions and combine a search term with a category filter; explain how the result count and empty state update.
+3. Save a place, reload the page, and show that the same browser remembers it through `localStorage`.
+4. Demonstrate the theme and OpenDyslexic controls, keyboard focus, and the mobile layout.
+5. Explain the limits clearly: the contact form validates in the browser but does not send messages, and saved data is not shared between devices.
+
+## Limitations
+
+The contact form does not send or store messages. Favourites and preferences are local to the current browser. Opening times and prices can change, so check each attraction's official website before travelling.

@@ -312,6 +312,7 @@
         });
 
         function showHeroSlide(index) {
+            // Modulo wraps both next and previous controls at either end.
             currentIndex = (index + attractions.length) % attractions.length;
             const attraction = attractions[currentIndex];
             heroImage.src = attraction.image;
@@ -336,6 +337,7 @@
         }
 
         function startRotation() {
+            // Keep one timer and pause while motion is reduced, the tab is hidden, or the visitor is interacting.
             if (manuallyPaused || pointerOverCarousel || document.hidden || rotationTimer) { return; }
             rotationTimer = setInterval(function () {
                 showHeroSlide(currentIndex + 1);
