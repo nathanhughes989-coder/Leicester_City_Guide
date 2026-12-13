@@ -1,27 +1,24 @@
 <!DOCTYPE html>
-<!-- Semantic HTML5. lang="en" helps screen readers pronounce text correctly. -->
+<!-- HTML5 document: English language improves screen-reader pronunciation and search indexing. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO: unique title and description on every page -->
+    <!-- Unique page metadata supports search indexing and browser tabs. -->
     <title>Home | Discover Leicester</title>
     <meta name="description" content="Discover Leicester's attractions, parks and history. Search, filter and save your favourite places.">
     <meta name="author" content="Nathan Hughes">
-    <!-- Open Graph tags: control how the page looks when shared on social media -->
     <meta property="og:title" content="Home | Discover Leicester">
     <meta property="og:description" content="Discover Leicester's attractions, parks and history. Search, filter and save your favourite places.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="media/images/space-centre.jpg">
+    <meta property="og:image" content="media/images/space-centre.svg">
     <meta property="og:locale" content="en_GB">
 
-    <!-- Fonts: preconnect makes loading faster; system fonts are the fallback -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- style.css = mobile-first base, desktop.css = larger-screen additions -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="icon" href="media/images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="media/images/space-centre.webp" fetchpriority="high">
+    <!-- mobile.css = mobile-first base, desktop.css = larger-screen additions -->
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/desktop.css" media="screen and (min-width: 640px)">
 
     <!-- Applies saved dark-mode choice before the page paints (no flash) -->
     <script>
@@ -30,21 +27,31 @@
                 var t = JSON.parse(localStorage.getItem("theme"));
                 if (!t) { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
                 document.documentElement.setAttribute("data-theme", t);
+                if (localStorage.getItem("readingFont") === "true") {
+                    document.documentElement.setAttribute("data-readable-font", "true");
+                }
             } catch (e) {}
         })();
     </script>
 </head>
 
 <body data-page="home">
-    <!-- Skip link for keyboard users -->
+    <!-- ==========================================================
+         ACCESSIBILITY
+         Skip link lets keyboard users bypass the repeated header.
+         ========================================================== -->
     <a class="skip-link" href="#main">Skip to main content</a>
 
+    <!-- ==========================================================
+         SITE HEADER
+         Brand, theme control, mobile menu and primary navigation.
+         ========================================================== -->
     <header class="site-header">
         <div class="header-inner">
-            <!-- Logo / site title -->
             <a class="brand" href="index.html" aria-label="Discover Leicester home">Discover<span>Leicester</span></a>
             <div class="header-actions">
-                <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+                <button id="themeToggle" class="icon-btn preference-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode">☾ Dark mode</button>
+                <button id="readingFontToggle" class="icon-btn preference-btn" type="button" aria-pressed="false" aria-label="Turn on the OpenDyslexic font style">Aa OpenDyslexic: Off</button>
                 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
             </div>
             <nav id="site-nav" class="site-nav" aria-label="Main navigation">
@@ -59,35 +66,67 @@
         </div>
     </header>
 
+    <!-- ==========================================================
+         MAIN CONTENT
+         Page-specific introduction, featured places and media.
+         ========================================================== -->
     <main id="main">
-        <!-- Hero / banner: one headline and one clear action -->
-        <section class="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title">Discover Leicester</h1>
-            <p>History, parks and big nights out in one of England's oldest cities. Find a place, save it and plan your visit.</p>
-            <div class="cta-row">
-                <a class="btn btn-accent" href="attractions.html">Explore attractions</a>
-                <a class="btn btn-outline" href="favourites.html">My favourites</a>
+        <section class="hero home-hero" aria-labelledby="hero-title">
+            <a class="hero-slide" id="heroSlide" href="attractions.html#space-centre" aria-label="Explore National Space Centre">
+                <img id="heroImage" src="media/images/space-centre.webp" alt="Exterior view of the National Space Centre in Leicester, showing the Rocket Tower and distinctive domed entrance" width="800" height="600" fetchpriority="high">
+                <span class="hero-slide-shade" aria-hidden="true"></span>
+                <span class="hero-slide-caption">
+                    <span class="hero-slide-label">Featured attraction</span>
+                    <span class="hero-slide-title" id="heroAttractionName">National Space Centre</span>
+                    <span class="hero-slide-intro" id="heroAttractionIntro">One of Leicester's most popular attractions, with space exhibitions, rockets and interactive displays.</span>
+                    <span class="hero-slide-link">Discover this place <span aria-hidden="true">→</span></span>
+                </span>
+            </a>
+            <div class="hero-copy">
+                <h1 id="hero-title">Discover Leicester</h1>
+                <p>History, parks and big nights out in one of England's oldest cities. Find a place, save it and plan your visit.</p>
+                <div class="cta-row">
+                    <a class="btn btn-accent" href="attractions.html">Explore attractions</a>
+                    <a class="btn btn-outline" href="favourites.html">My saved places</a>
+                </div>
+            </div>
+            <div class="hero-controls" id="heroCarousel" role="group" aria-label="Featured attraction slideshow">
+                <button class="hero-control-btn" id="heroPrevious" type="button" aria-label="Previous attraction">‹</button>
+                <div class="hero-indicators" id="heroIndicators" role="group" aria-label="Choose an attraction"></div>
+                <button class="hero-control-btn" id="heroNext" type="button" aria-label="Next attraction">›</button>
+                <button class="hero-control-btn hero-pause" id="heroPause" type="button" aria-label="Pause slideshow">Ⅱ</button>
             </div>
         </section>
 
         <section class="section" aria-labelledby="feat-title">
             <h2 id="feat-title">Featured attractions</h2>
-            <!-- Cards are built by script.js from js/data.js -->
-            <div id="featuredGrid" class="grid"></div>
+            <!-- script.js reads js/data.js and inserts the first three attraction cards here. -->
+            <div id="featuredGrid" class="grid">
+                <div class="featured-placeholder" aria-hidden="true"></div>
+                <div class="featured-placeholder" aria-hidden="true"></div>
+                <div class="featured-placeholder" aria-hidden="true"></div>
+            </div>
             <p style="margin-top:1.25rem"><a class="btn" href="attractions.html">See all attractions</a></p>
-            <noscript><p>JavaScript is needed to show the attractions.</p></noscript>
+            <noscript><style>#featuredGrid .featured-placeholder { display: none; }</style><p>JavaScript is needed to show the attractions.</p></noscript>
         </section>
 
+        <!-- Local media: the clip is hosted in the media folder and needs no external player. -->
         <section class="section" aria-labelledby="vid-title">
-            <h2 id="vid-title">See Leicester in video</h2>
+            <h2 id="vid-title">Aerial city video</h2>
             <div class="video-wrap">
-                <iframe src="https://www.youtube-nocookie.com/embed/DrUK2hnhl9w" title="The Leicester City Experience - official Visit Leicester video" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <video controls preload="none" playsinline aria-label="Aerial view of a city with a historic church spire">
+                    <source src="media/leicester-city-aerial.mp4" type="video/mp4">
+                    Your browser does not support HTML video. <a href="media/leicester-city-aerial.mp4">Download the video</a>.
+                </video>
             </div>
-            <p class="caption">Video: "The Leicester City Experience" by Visit Leicester (Leicester City Council), embedded from YouTube. Needs an internet connection.
-               <a href="https://visitleicester.info/discover-leicester-and-leicestershire/blog/the-leicester-city-experience/" target="_blank" rel="noopener noreferrer">Watch on the Visit Leicester website</a>.</p>
+            <p class="caption">Aerial city footage by David Pickup, downloaded from <a href="https://www.pexels.com/video/aerial-view-of-city-with-historic-church-spire-29041359/" target="_blank" rel="noopener noreferrer">Pexels</a> under the <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels licence</a>. The listing does not identify the city.</p>
         </section>
     </main>
 
+    <!-- ==========================================================
+         SITE FOOTER
+         Project information, credits link and browser visit count.
+         ========================================================== -->
     <footer class="site-footer">
         <p>© 2026 Discover Leicester - student project</p>
         <p class="small"><a href="photo-credits.html">Photo and video credits</a> · Visits to this page from this browser: <span id="visitCount">1</span></p>

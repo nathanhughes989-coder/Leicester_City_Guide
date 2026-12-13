@@ -1,27 +1,24 @@
 <!DOCTYPE html>
-<!-- Semantic HTML5. lang="en" helps screen readers pronounce text correctly. -->
+<!-- HTML5 document: English language improves screen-reader pronunciation and search indexing. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO: unique title and description on every page -->
+    <!-- Unique page metadata supports search indexing and browser tabs. -->
     <title>Photo Credits | Discover Leicester</title>
     <meta name="description" content="Sources and licences for photos and video used on Discover Leicester.">
     <meta name="author" content="Nathan Hughes">
-    <!-- Open Graph tags: control how the page looks when shared on social media -->
     <meta property="og:title" content="Photo Credits | Discover Leicester">
     <meta property="og:description" content="Sources and licences for photos and video used on Discover Leicester.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="media/images/space-centre.jpg">
+    <meta property="og:image" content="media/images/space-centre.svg">
     <meta property="og:locale" content="en_GB">
 
-    <!-- Fonts: preconnect makes loading faster; system fonts are the fallback -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- style.css = mobile-first base, desktop.css = larger-screen additions -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/desktop.css">
+    <!-- System fonts avoid an external font request. -->
+    <link rel="icon" href="media/images/favicon.svg" type="image/svg+xml">
+    <!-- mobile.css = mobile-first base, desktop.css = larger-screen additions -->
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/desktop.css" media="screen and (min-width: 640px)">
 
     <!-- Applies saved dark-mode choice before the page paints (no flash) -->
     <script>
@@ -30,21 +27,31 @@
                 var t = JSON.parse(localStorage.getItem("theme"));
                 if (!t) { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
                 document.documentElement.setAttribute("data-theme", t);
+                if (localStorage.getItem("readingFont") === "true") {
+                    document.documentElement.setAttribute("data-readable-font", "true");
+                }
             } catch (e) {}
         })();
     </script>
 </head>
 
 <body data-page="credits">
-    <!-- Skip link for keyboard users -->
+    <!-- ==========================================================
+         ACCESSIBILITY
+         Skip link lets keyboard users bypass the repeated header.
+         ========================================================== -->
     <a class="skip-link" href="#main">Skip to main content</a>
 
+    <!-- ==========================================================
+         SITE HEADER
+         Brand, theme control, mobile menu and primary navigation.
+         ========================================================== -->
     <header class="site-header">
         <div class="header-inner">
-            <!-- Logo / site title -->
             <a class="brand" href="index.html" aria-label="Discover Leicester home">Discover<span>Leicester</span></a>
             <div class="header-actions">
-                <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+                <button id="themeToggle" class="icon-btn preference-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode">☾ Dark mode</button>
+                <button id="readingFontToggle" class="icon-btn preference-btn" type="button" aria-pressed="false" aria-label="Turn on the OpenDyslexic font style">Aa OpenDyslexic: Off</button>
                 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
             </div>
             <nav id="site-nav" class="site-nav" aria-label="Main navigation">
@@ -59,32 +66,37 @@
         </div>
     </header>
 
+    <!-- ==========================================================
+         MAIN CONTENT
+         Attribution table for all images and the local video.
+         ========================================================== -->
     <main id="main">
         <h1>Photo and video credits</h1>
-        <p>Every image and video used on this site, with its source and licence. Illustrations are not photographs.</p>
+        <p>The WebP photos used on the site were converted from local SVG wrappers containing resized raster photographs. The original SVG files are retained. Each source and licence is listed below; CC BY-SA conditions apply to the relevant photos and derivatives.</p>
         <div class="table-wrap">
             <table>
                 <caption>Image and video sources</caption>
                 <thead><tr><th scope="col">File</th><th scope="col">Shows</th><th scope="col">Creator and source</th><th scope="col">Licence</th></tr></thead>
                 <tbody>
-                    <tr><th scope="row">leicester-cathedral.jpg</th><td>Leicester Cathedral and the Guildhall</td>
-                        <td>Duncan Harris. <a href="https://commons.wikimedia.org/wiki/File:Leicester_Cathedral_and_Guildhall.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons file page</a></td>
-                        <td><a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (credit required; cropped and resized for web)</td></tr>
-                    <tr><th scope="row">The Leicester City Experience (video)</th><td>Tour of Leicester city</td>
-                        <td>Visit Leicester / Leicester City Council, embedded from YouTube. <a href="https://visitleicester.info/discover-leicester-and-leicestershire/blog/the-leicester-city-experience/" target="_blank" rel="noopener noreferrer">Source page</a></td>
-                        <td>Embedded using the official YouTube player; not downloaded or edited</td></tr>
-                    <tr><th scope="row">space-centre.jpg</th><td>National Space Centre</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
-                    <tr><th scope="row">abbey-park.jpg</th><td>Abbey Park</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
-                    <tr><th scope="row">King_Richard_III_Visitor_Centre.jpg</th><td>Richard III tomb</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
-                    <tr><th scope="row">Curve_Theatre.jpg</th><td>Curve Theatre</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
-                    <tr><th scope="row">Victoria_Park.jpg</th><td>Park with lake and pavilion</td><td>Source to be added by the student</td><td>To be confirmed</td></tr>
+                    <tr><th scope="row">media/leicester-city-aerial.mp4</th><td>Aerial city view with a historic church spire</td>
+                        <td>David Pickup, downloaded from <a href="https://www.pexels.com/video/aerial-view-of-city-with-historic-church-spire-29041359/" target="_blank" rel="noopener noreferrer">Pexels video 29041359</a>. The listing does not identify the city.</td>
+                        <td><a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels licence</a>; free to use and modify, attribution appreciated</td></tr>
+                    <tr><th scope="row">media/images/space-centre.webp</th><td>National Space Centre, Leicester</td><td>David P Howard. <a href="https://commons.wikimedia.org/wiki/File:National_Space_Centre,_Leicester_-_geograph.org.uk_-_2066168.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>; converted from the original SVG photo wrapper, which is retained</td></tr>
+                    <tr><th scope="row">media/images/leicester-cathedral.webp</th><td>Leicester Cathedral</td><td>Ashley Dace. <a href="https://commons.wikimedia.org/wiki/File:Leicester_Cathedral_-_geograph.org.uk_-_2115708.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>; converted from the original SVG photo wrapper, which is retained</td></tr>
+                    <tr><th scope="row">media/images/richard-iii-centre.webp</th><td>Excavation display at King Richard III Visitor Centre</td><td>Ridiculopathy. <a href="https://commons.wikimedia.org/wiki/File:A_woman_looks_into_the_cavity_where_Richard_III%27s_remains_were_found,_at_the_King_Richard_III_Visitor_Centre.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>; converted from the original SVG photo wrapper, which is retained</td></tr>
+                    <tr><th scope="row">media/images/abbey-park.webp</th><td>Abbey ruins at Abbey Park</td><td>Mat Fascione. <a href="https://commons.wikimedia.org/wiki/File:Abbey_Park,_Leicester_-_geograph.org.uk_-_1942708.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>; converted from the original SVG photo wrapper, which is retained</td></tr>
+                    <tr><th scope="row">media/images/curve-theatre.webp</th><td>Curve Theatre at night</td><td>NotFromUtrecht. <a href="https://commons.wikimedia.org/wiki/File:Curve_Leicester_by_night.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>; converted from the original SVG photo wrapper, which is retained</td></tr>
+                    <tr><th scope="row">media/images/victoria-park.webp</th><td>Peace Walk in Victoria Park</td><td>P L Chadwick. <a href="https://commons.wikimedia.org/wiki/File:Victoria_Park_-_%22Peace_Walk%22_-_road_and_walkway_leading_from_University_Road_to_the_War_Memorial,_Leicester_-_geograph.org.uk_-_2363005.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>; converted from the original SVG photo wrapper, which is retained</td></tr>
                     <tr><th scope="row">fallback-leicester.svg</th><td>Skyline illustration (not a photograph)</td><td>Created by the student for this project</td><td>Own work</td></tr>
                 </tbody>
             </table>
         </div>
-        <p class="caption">Replace every "to be added" row with the real source before you submit.</p>
     </main>
 
+    <!-- ==========================================================
+         SITE FOOTER
+         Project information, credits link and browser visit count.
+         ========================================================== -->
     <footer class="site-footer">
         <p>© 2026 Discover Leicester - student project</p>
         <p class="small"><a href="photo-credits.html">Photo and video credits</a> · Visits to this page from this browser: <span id="visitCount">1</span></p>

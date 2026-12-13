@@ -1,27 +1,24 @@
 <!DOCTYPE html>
-<!-- Semantic HTML5. lang="en" helps screen readers pronounce text correctly. -->
+<!-- HTML5 document: English language improves screen-reader pronunciation and search indexing. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO: unique title and description on every page -->
+    <!-- Unique page metadata supports search indexing and browser tabs. -->
     <title>Attractions | Discover Leicester</title>
     <meta name="description" content="Search and filter Leicester attractions by name or category.">
     <meta name="author" content="Nathan Hughes">
-    <!-- Open Graph tags: control how the page looks when shared on social media -->
     <meta property="og:title" content="Attractions | Discover Leicester">
     <meta property="og:description" content="Search and filter Leicester attractions by name or category.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="media/images/space-centre.jpg">
+    <meta property="og:image" content="media/images/space-centre.svg">
     <meta property="og:locale" content="en_GB">
 
-    <!-- Fonts: preconnect makes loading faster; system fonts are the fallback -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- style.css = mobile-first base, desktop.css = larger-screen additions -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/desktop.css">
+    <!-- System fonts avoid an external font request. -->
+    <link rel="icon" href="media/images/favicon.svg" type="image/svg+xml">
+    <!-- mobile.css = mobile-first base, desktop.css = larger-screen additions -->
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/desktop.css" media="screen and (min-width: 640px)">
 
     <!-- Applies saved dark-mode choice before the page paints (no flash) -->
     <script>
@@ -30,21 +27,31 @@
                 var t = JSON.parse(localStorage.getItem("theme"));
                 if (!t) { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
                 document.documentElement.setAttribute("data-theme", t);
+                if (localStorage.getItem("readingFont") === "true") {
+                    document.documentElement.setAttribute("data-readable-font", "true");
+                }
             } catch (e) {}
         })();
     </script>
 </head>
 
 <body data-page="attractions">
-    <!-- Skip link for keyboard users -->
+    <!-- ==========================================================
+         ACCESSIBILITY
+         Skip link lets keyboard users bypass the repeated header.
+         ========================================================== -->
     <a class="skip-link" href="#main">Skip to main content</a>
 
+    <!-- ==========================================================
+         SITE HEADER
+         Brand, theme control, mobile menu and primary navigation.
+         ========================================================== -->
     <header class="site-header">
         <div class="header-inner">
-            <!-- Logo / site title -->
             <a class="brand" href="index.html" aria-label="Discover Leicester home">Discover<span>Leicester</span></a>
             <div class="header-actions">
-                <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+                <button id="themeToggle" class="icon-btn preference-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode">☾ Dark mode</button>
+                <button id="readingFontToggle" class="icon-btn preference-btn" type="button" aria-pressed="false" aria-label="Turn on the OpenDyslexic font style">Aa OpenDyslexic: Off</button>
                 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
             </div>
             <nav id="site-nav" class="site-nav" aria-label="Main navigation">
@@ -59,6 +66,10 @@
         </div>
     </header>
 
+    <!-- ==========================================================
+         MAIN CONTENT
+         Search and category controls, dynamic cards and empty state.
+         ========================================================== -->
     <main id="main">
         <h1>Leicester attractions</h1>
         <p>Search by name or area, or choose a category.</p>
@@ -68,7 +79,8 @@
                 <input type="text" id="searchInput" placeholder="Search, e.g. park or Richard" autocomplete="off">
             </div>
         </div>
-        <!-- Filter buttons: aria-pressed tells screen readers which is active -->
+        <!-- data-filter values must match category values in js/data.js.
+             aria-pressed exposes the selected filter to assistive technology. -->
         <div class="chips" role="group" aria-label="Filter by category">
             <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
             <button class="chip" type="button" data-filter="museum" aria-pressed="false">Museum</button>
@@ -77,7 +89,9 @@
             <button class="chip" type="button" data-filter="culture" aria-pressed="false">Culture</button>
         </div>
         <p id="resultCount" class="result-count" role="status" aria-live="polite"></p>
+        <!-- script.js builds cards here, then hides cards that fail either filter. -->
         <div id="attractionList" class="grid"></div>
+        <!-- Shown when no card matches; the reset button clears both controls. -->
         <div id="emptyState" class="empty" hidden>
             <p>No matching places. Try a different word or category.</p>
             <button id="resetFilters" class="btn" type="button">Clear search and filters</button>
@@ -85,6 +99,10 @@
         <noscript><p>JavaScript is needed to show the attractions.</p></noscript>
     </main>
 
+    <!-- ==========================================================
+         SITE FOOTER
+         Project information, credits link and browser visit count.
+         ========================================================== -->
     <footer class="site-footer">
         <p>© 2026 Discover Leicester - student project</p>
         <p class="small"><a href="photo-credits.html">Photo and video credits</a> · Visits to this page from this browser: <span id="visitCount">1</span></p>

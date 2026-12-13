@@ -1,16 +1,21 @@
 /* ==========================================================
    desktop.css - ENHANCEMENTS FOR LARGER SCREENS
-   Loaded after style.css. Every rule uses min-width, so phones
-   get the simple layout and bigger screens get more (mobile-first).
+   Loaded after mobile.css. The base file provides the phone layout;
+   these min-width rules progressively add columns and spacing as
+   more screen width becomes available.
    ========================================================== */
 
-/* Mobile devices (320px+) */
-@media (min-width: 320px) {
-    main { padding-left: 0.9rem; padding-right: 0.9rem; }
+/* Wider phones and small tablets (640px+): show two cards per row.
+   Keep the compact navigation until there is room for all links. */
+@media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tools { grid-template-columns: 1fr auto; align-items: center; }
+    .hero { padding: 3rem 2rem; }
 }
 
-/* Tablets (768px+): inline navigation, 2-column grids */
-@media (min-width: 768px) {
+/* Desktop (900px+): expand navigation and use three-column content grids. */
+@media (min-width: 900px) {
     .nav-toggle { display: none; }                         /* hamburger not needed */
     .header-inner { flex-wrap: nowrap; }
     .site-nav { display: block; width: auto; padding: 0; margin-left: auto; order: 2; }
@@ -18,16 +23,10 @@
     .site-nav ul { display: flex; gap: 0.25rem; }
     .site-nav a { padding: 0 0.9rem; }
     .site-nav a[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--accent); }
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .tools { grid-template-columns: 1fr auto; align-items: center; }
-    .hero { padding: 3.5rem 2.5rem; }
-}
-
-/* Laptops (1024px+): 3-column grids */
-@media (min-width: 1024px) {
-    .grid { grid-template-columns: repeat(3, 1fr); }
-    .grid.facts { grid-template-columns: repeat(5, 1fr); }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     main { padding-top: 2.5rem; }
+    .hero { padding: 3.5rem 2.5rem; }
 }
 
 /* Large desktop (1440px+): wider content, larger text */

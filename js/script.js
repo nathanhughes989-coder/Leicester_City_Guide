@@ -1,9 +1,9 @@
 /* ==========================================================
-   script.js - behaviour for ALL pages (DOM manipulation only).
-   No libraries or frameworks. Cards are built with createElement,
-   textContent and appendChild (not innerHTML), which is safer and
-   shows how the DOM works. data.js must load first (it defines
-   the "attractions" array and FALLBACK_IMAGE).
+   script.js - shared behaviour for every page (DOM manipulation only).
+   Each HTML page supplies its own controls and empty content containers;
+   this file finds them by ID and only starts page-specific features when
+   those elements exist. data.js must load first because it defines the
+   attraction records and FALLBACK_IMAGE used to build the cards.
    ========================================================== */
 (function () {
     'use strict';
@@ -13,11 +13,13 @@
 
     /* ---------- SMALL HELPER FUNCTIONS ---------- */
 
-    // Shortcut for document.querySelector
+    // Shortcuts for finding one element ($) or a list of elements ($$).
+    // Passing root lets a query stay inside a component, such as a form field.
     function $(selector, root) { return (root || document).querySelector(selector); }
     function $$(selector, root) { return Array.from((root || document).querySelectorAll(selector)); }
 
-    // Makes an element, optionally with a class and text. Used for every card part.
+    // Builds DOM nodes instead of concatenating HTML strings. Data added with
+    // textContent is treated as text, so characters in attraction names cannot become markup.
     function makeEl(tag, className, text) {
         const element = document.createElement(tag);
         if (className) { element.className = className; }
@@ -25,7 +27,8 @@
         return element;
     }
 
-    // localStorage wrapper. try/catch stops the site crashing if storage is blocked.
+    // localStorage wrapper. The page can still work with defaults when storage
+    // is blocked or unreadable, but saved settings/favourites may not persist.
     const store = {
         get: function (key, fallback) {
             try {
@@ -38,10 +41,11 @@
         }
     };
 
-    /* ---------- SIMPLE ANALYTICS (criterion 5) ----------
-       Counts page views and button clicks in this browser's localStorage.
-       No data leaves the computer. View it in DevTools > Application,
-       or in the console with: JSON.parse(localStorage.leicesterStats) */
+    /* ---------- LOCAL COUNTERS ----------
+       Stores small counts for page views, favourite changes and valid form
+       submissions in this browser only. The footer displays the current
+       page's count. Inspect all counts in DevTools > Application, or run
+       JSON.parse(localStorage.leicesterStats) in the console. */
     function trackEvent(name) {
         const stats = store.get('leicesterStats', {});
         stats[name] = (stats[name] || 0) + 1;
@@ -62,12 +66,15 @@
         toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2500);
     }
 
-    /* ---------- DARK MODE ---------- */
+    /* ---------- DARK MODE ----------
+       CSS switches its colour variables when <html> has data-theme="dark".
+       applyTheme updates that attribute and keeps the button's label/state in sync. */
     const themeButton = $('#themeToggle');
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
-        themeButton.textContent = theme === 'dark' ? '☀️' : '🌙';
+        themeButton.textContent = theme === 'dark' ? '☀ Light mode' : '☾ Dark mode';
+        themeButton.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
     }
     applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
     themeButton.addEventListener('click', function () {
@@ -76,7 +83,25 @@
         store.set('theme', next);
     });
 
-    /* ---------- MOBILE MENU (hamburger) ---------- */
+    const readingFontButton = $('#readingFontToggle');
+    function applyReadingFont(enabled) {
+        document.documentElement.setAttribute('data-readable-font', String(enabled));
+        readingFontButton.setAttribute('aria-pressed', String(enabled));
+        readingFontButton.textContent = enabled ? 'Aa OpenDyslexic: On' : 'Aa OpenDyslexic: Off';
+        readingFontButton.setAttribute('aria-label', enabled
+            ? 'Turn off the OpenDyslexic font'
+            : 'Turn on the OpenDyslexic font');
+    }
+    applyReadingFont(store.get('readingFont', false) === true);
+    readingFontButton.addEventListener('click', function () {
+        const enabled = document.documentElement.getAttribute('data-readable-font') !== 'true';
+        applyReadingFont(enabled);
+        store.set('readingFont', enabled);
+    });
+
+    /* ---------- MOBILE MENU (hamburger) ----------
+       CSS hides the navigation until it has the "open" class. The matching
+       aria-expanded value communicates that same open/closed state to assistive tech. */
     const menuButton = $('.nav-toggle');
     const menu = $('#site-nav');
     function setMenu(open) {
@@ -88,9 +113,9 @@
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape') { setMenu(false); } });
 
     /* ---------- FAVOURITES (localStorage, key "leicesterSaved") ----------
-       Stores only the attraction IDs, e.g. ["abbey-park"].
-       loadSaved() checks the data is valid before using it, so corrupt
-       storage cannot break the page. */
+       Store stable IDs (for example ["abbey-park"]), not duplicate card data.
+       The attractions array remains the source of names and descriptions.
+       loadSaved() rejects unknown IDs and duplicates before rendering. */
     const STORAGE_KEY = 'leicesterSaved';
     function loadSaved() {
         const data = store.get(STORAGE_KEY, []);
@@ -102,7 +127,7 @@
     }
     let saved = loadSaved();
 
-    // Updates every favourite counter on the page (header badge + page total)
+    // Keep the header badge and any page-level total in sync with saved IDs.
     function updateCount() {
         $$('[data-fav-count]').forEach(function (el) { el.textContent = saved.length; });
     }
@@ -112,7 +137,8 @@
         button.textContent = isSaved ? '♥ Remove from favourites' : '♡ Add to favourites';
     }
 
-    // Add OR remove, then refresh the screen
+    // Toggle one ID, persist the new list, update counters, then refresh the
+    // affected button or favourites list so the screen matches the saved state.
     function toggleFavourite(id) {
         const attraction = attractions.find(function (a) { return a.id === id; });
         const wasSaved = saved.includes(id);
@@ -133,8 +159,9 @@
     }
 
     /* ---------- IMAGE FALLBACKS ----------
-       Tries the local photo, then an online backup (if any), then the SVG.
-       The browser fires an "error" event whenever an image fails to load. */
+       Try sources in order: local photo, optional remote backup if one is
+       supplied in the data, then the local fallback SVG. The browser's error
+       event advances to the next source if an image cannot be loaded. */
     function loadImage(img, sources) {
         let attempt = 0;
         img.addEventListener('error', function () {
@@ -144,17 +171,21 @@
         img.src = sources[0];
     }
 
-    /* ---------- BUILD ONE ATTRACTION CARD ---------- */
-    function buildCard(a) {
+    /* ---------- BUILD ONE ATTRACTION CARD ----------
+       The same renderer is used on the home, attractions and favourites pages,
+       so all three get identical image, detail and favourite-button behaviour. */
+    function buildCard(a, prioritizeImage) {
         const card = makeEl('article', 'card reveal');
         card.dataset.id = a.id;
+        card.id = a.id;
 
         // Image + category tag
         const media = makeEl('div', 'card-media');
         const img = makeEl('img');
         img.alt = a.alt;
         img.width = 800; img.height = 600;
-        img.loading = 'lazy';                         // only loads when scrolled near
+        img.loading = prioritizeImage ? 'eager' : 'lazy';
+        if (prioritizeImage) { img.fetchPriority = 'high'; }
         loadImage(img, [a.image, a.remoteImage, FALLBACK_IMAGE].filter(Boolean));
         media.append(img, makeEl('span', 'tag', a.categoryLabel));
 
@@ -164,7 +195,8 @@
         body.append(makeEl('p', 'meta', '📍 ' + a.area));
         body.append(makeEl('p', null, a.intro));
 
-        // Hidden details panel (shown by the View details button)
+        // Start with the detail panel hidden. The button below toggles it and
+        // updates aria-expanded so its visual and accessible states agree.
         const details = makeEl('div', 'details');
         details.id = 'details-' + a.id;
         details.hidden = true;
@@ -211,14 +243,19 @@
         return card;
     }
 
-    // Puts a list of attractions into a container
-    function showCards(container, list) {
+    // Clear and rebuild a container from a list of data records.
+    // This is used for the featured cards and whenever favourites are redrawn.
+    function showCards(container, list, prioritizeFirstImage) {
         container.replaceChildren();                   // clear old cards
-        list.forEach(function (a) { container.append(buildCard(a)); });
+        list.forEach(function (a, index) {
+            container.append(buildCard(a, prioritizeFirstImage && index === 0));
+        });
         watchReveals();
     }
 
-    /* ---------- SCROLL ANIMATION ---------- */
+    /* ---------- SCROLL ANIMATION ----------
+       IntersectionObserver adds the visible class when a card enters view.
+       Browsers without that API show the cards immediately instead. */
     const observer = 'IntersectionObserver' in window
         ? new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -235,13 +272,114 @@
         });
     }
 
-    /* ---------- HOME PAGE: three featured attractions ---------- */
+    /* ---------- HOME PAGE: three featured attractions ----------
+       index.html provides #featuredGrid; slice(0, 3) selects the first three
+       records from data.js without duplicating their markup in the HTML. */
     const featured = $('#featuredGrid');
     if (featured) {
-        showCards(featured, attractions.slice(0, 3));
+        showCards(featured, attractions.slice(0, 3), true);
     }
 
-    /* ---------- ATTRACTIONS PAGE: search + category filter ---------- */
+    /* ---------- HOME PAGE: rotating featured attraction ----------
+       The photo and caption link to the matching attraction card. */
+    const heroControls = $('#heroCarousel');
+    const homeHero = $('.home-hero');
+    if (heroControls) {
+        const heroSlide = $('#heroSlide');
+        const heroImage = $('#heroImage');
+        const heroName = $('#heroAttractionName');
+        const heroIntro = $('#heroAttractionIntro');
+        const indicators = $('#heroIndicators');
+        const pauseButton = $('#heroPause');
+        const previousButton = $('#heroPrevious');
+        const nextButton = $('#heroNext');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let currentIndex = 0;
+        let manuallyPaused = reducedMotion;
+        let pointerOverCarousel = false;
+        let rotationTimer;
+        const indicatorButtons = attractions.map(function (attraction, index) {
+            const button = makeEl('button', 'hero-dot');
+            button.type = 'button';
+            button.setAttribute('aria-label', 'Show ' + attraction.name);
+            button.setAttribute('aria-pressed', String(index === currentIndex));
+            button.addEventListener('click', function () {
+                showHeroSlide(index);
+                restartRotation();
+            });
+            indicators.append(button);
+            return button;
+        });
+
+        function showHeroSlide(index) {
+            currentIndex = (index + attractions.length) % attractions.length;
+            const attraction = attractions[currentIndex];
+            heroImage.src = attraction.image;
+            heroImage.alt = attraction.alt;
+            heroSlide.href = 'attractions.html#' + encodeURIComponent(attraction.id);
+            heroSlide.setAttribute('aria-label', 'Explore ' + attraction.name);
+            heroName.textContent = attraction.name;
+            heroIntro.textContent = attraction.intro;
+            indicatorButtons.forEach(function (button, buttonIndex) {
+                button.setAttribute('aria-pressed', String(buttonIndex === currentIndex));
+            });
+        }
+
+        function updatePauseButton() {
+            pauseButton.textContent = manuallyPaused ? '▶' : 'Ⅱ';
+            pauseButton.setAttribute('aria-label', manuallyPaused ? 'Play slideshow' : 'Pause slideshow');
+        }
+
+        function stopRotation() {
+            clearInterval(rotationTimer);
+            rotationTimer = null;
+        }
+
+        function startRotation() {
+            if (manuallyPaused || pointerOverCarousel || document.hidden || rotationTimer) { return; }
+            rotationTimer = setInterval(function () {
+                showHeroSlide(currentIndex + 1);
+            }, 5500);
+        }
+
+        function restartRotation() {
+            stopRotation();
+            startRotation();
+        }
+
+        previousButton.addEventListener('click', function () {
+            showHeroSlide(currentIndex - 1);
+            restartRotation();
+        });
+        nextButton.addEventListener('click', function () {
+            showHeroSlide(currentIndex + 1);
+            restartRotation();
+        });
+        pauseButton.addEventListener('click', function () {
+            manuallyPaused = !manuallyPaused;
+            updatePauseButton();
+            if (manuallyPaused) { stopRotation(); } else { startRotation(); }
+        });
+        homeHero.addEventListener('pointerenter', function () {
+            pointerOverCarousel = true;
+            stopRotation();
+        });
+        homeHero.addEventListener('pointerleave', function () {
+            pointerOverCarousel = false;
+            startRotation();
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) { stopRotation(); } else { startRotation(); }
+        });
+
+        showHeroSlide(currentIndex);
+        updatePauseButton();
+        startRotation();
+    }
+
+    /* ---------- ATTRACTIONS PAGE: search + category filter ----------
+       The search input and category chips are independent controls, but both
+       must match for a card to remain visible. */
     const list = $('#attractionList');
     if (list) {
         const searchBox = $('#searchInput');
@@ -252,7 +390,26 @@
 
         showCards(list, attractions);
 
-        // Shows only cards that match BOTH the search text and the category
+        const hashId = window.location.hash.slice(1);
+        const linkedAttraction = attractions.find(function (attraction) { return attraction.id === hashId; });
+        if (linkedAttraction) {
+            const targetCard = document.getElementById(linkedAttraction.id);
+            const details = $('.details', targetCard);
+            const viewButton = $('.btn-outline', targetCard);
+            details.hidden = false;
+            viewButton.setAttribute('aria-expanded', 'true');
+            viewButton.textContent = 'Hide details';
+            window.setTimeout(function () {
+                targetCard.scrollIntoView({
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                    block: 'start'
+                });
+            }, 0);
+        }
+
+        // Search name, category, area and intro text. Then combine that match
+        // with the selected category; the [hidden] attribute removes misses
+        // from view without changing the order or rebuilding the card nodes.
         function applyFilters() {
             const text = searchBox.value.trim().toLowerCase();   // trim + lower = forgiving search
             let shown = 0;
@@ -285,7 +442,9 @@
         applyFilters();
     }
 
-    /* ---------- FAVOURITES PAGE ---------- */
+    /* ---------- FAVOURITES PAGE ----------
+       Resolve saved IDs against the main attractions array so saved cards use
+       the same current details as the other pages. */
     function showFavourites() {
         const container = $('#favouritesContainer');
         const savedAttractions = attractions.filter(function (a) { return saved.includes(a.id); });
@@ -304,10 +463,14 @@
         });
     }
 
-    /* ---------- CONTACT FORM VALIDATION ---------- */
+    /* ---------- CONTACT FORM VALIDATION ----------
+       These browser-side rules provide immediate feedback only; there is no
+       server or email service to receive the form. novalidate in the HTML lets
+       this code display the project's own messages instead of browser popups. */
     const form = $('#contactForm');
     if (form) {
-        // Each rule returns '' if OK, or an error message to show
+        // Each validator returns an empty string when valid, otherwise the
+        // message that should appear beside that field.
         const rules = {
             name: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your full name (at least 2 characters).'; },
             email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email, for example name@example.com.'; },
@@ -344,7 +507,8 @@
         });
     }
 
-    /* ---------- BACK TO TOP BUTTON ---------- */
+    /* ---------- BACK TO TOP BUTTON ----------
+       Show the control after scrolling 500px; use smooth scrolling to return. */
     const topButton = $('#backToTop');
     window.addEventListener('scroll', function () { topButton.hidden = window.scrollY < 500; }, { passive: true });
     topButton.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });

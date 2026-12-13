@@ -1,27 +1,24 @@
 <!DOCTYPE html>
-<!-- Semantic HTML5. lang="en" helps screen readers pronounce text correctly. -->
+<!-- HTML5 document: English language improves screen-reader pronunciation and search indexing. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO: unique title and description on every page -->
+    <!-- Unique page metadata supports search indexing and browser tabs. -->
     <title>Contact | Discover Leicester</title>
     <meta name="description" content="Send an enquiry to the Discover Leicester project team.">
     <meta name="author" content="Nathan Hughes">
-    <!-- Open Graph tags: control how the page looks when shared on social media -->
     <meta property="og:title" content="Contact | Discover Leicester">
     <meta property="og:description" content="Send an enquiry to the Discover Leicester project team.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="media/images/space-centre.jpg">
+    <meta property="og:image" content="media/images/space-centre.svg">
     <meta property="og:locale" content="en_GB">
 
-    <!-- Fonts: preconnect makes loading faster; system fonts are the fallback -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- style.css = mobile-first base, desktop.css = larger-screen additions -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/desktop.css">
+    <!-- System fonts avoid an external font request. -->
+    <link rel="icon" href="media/images/favicon.svg" type="image/svg+xml">
+    <!-- mobile.css = mobile-first base, desktop.css = larger-screen additions -->
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/desktop.css" media="screen and (min-width: 640px)">
 
     <!-- Applies saved dark-mode choice before the page paints (no flash) -->
     <script>
@@ -30,21 +27,31 @@
                 var t = JSON.parse(localStorage.getItem("theme"));
                 if (!t) { t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
                 document.documentElement.setAttribute("data-theme", t);
+                if (localStorage.getItem("readingFont") === "true") {
+                    document.documentElement.setAttribute("data-readable-font", "true");
+                }
             } catch (e) {}
         })();
     </script>
 </head>
 
 <body data-page="contact">
-    <!-- Skip link for keyboard users -->
+    <!-- ==========================================================
+         ACCESSIBILITY
+         Skip link lets keyboard users bypass the repeated header.
+         ========================================================== -->
     <a class="skip-link" href="#main">Skip to main content</a>
 
+    <!-- ==========================================================
+         SITE HEADER
+         Brand, theme control, mobile menu and primary navigation.
+         ========================================================== -->
     <header class="site-header">
         <div class="header-inner">
-            <!-- Logo / site title -->
             <a class="brand" href="index.html" aria-label="Discover Leicester home">Discover<span>Leicester</span></a>
             <div class="header-actions">
-                <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Dark mode">🌙</button>
+                <button id="themeToggle" class="icon-btn preference-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode">☾ Dark mode</button>
+                <button id="readingFontToggle" class="icon-btn preference-btn" type="button" aria-pressed="false" aria-label="Turn on the OpenDyslexic font style">Aa OpenDyslexic: Off</button>
                 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
             </div>
             <nav id="site-nav" class="site-nav" aria-label="Main navigation">
@@ -59,9 +66,15 @@
         </div>
     </header>
 
+    <!-- ==========================================================
+         MAIN CONTENT
+         Instructions and a browser-only enquiry form.
+         ========================================================== -->
     <main id="main">
         <h1>Get in touch</h1>
         <p>Send an enquiry. All fields are required. This form checks your answers in your browser and does <strong>not</strong> send data anywhere.</p>
+        <!-- novalidate disables browser popups so script.js can show inline errors.
+             This demo validates locally; it does not send the form to a server. -->
         <form id="contactForm" class="form" novalidate>
             <div class="field">
                 <label for="name">Full name</label>
@@ -93,6 +106,10 @@
         </form>
     </main>
 
+    <!-- ==========================================================
+         SITE FOOTER
+         Project information, credits link and browser visit count.
+         ========================================================== -->
     <footer class="site-footer">
         <p>© 2026 Discover Leicester - student project</p>
         <p class="small"><a href="photo-credits.html">Photo and video credits</a> · Visits to this page from this browser: <span id="visitCount">1</span></p>
